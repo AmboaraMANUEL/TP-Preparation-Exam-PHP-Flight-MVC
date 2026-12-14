@@ -29,7 +29,7 @@
 
 | Partie | Progression (cases cochées / total) |
 |---|---|
-| 0. Préparation | / 6 |
+| 0. Préparation | 4/ 6 |
 | 1. Conception de la base | / 8 |
 | 2. Jeu de données de test | / 6 |
 | 3. Saisie des tournées | / 5 |
@@ -49,21 +49,21 @@
 | [X] | Projet Flight MVC installé (`composer install`) et page d'accueil affichée | | Fait | |
 | [X] | Structure MVC en place (`controllers`, `models`, `views`, `config`) | | Fait | |
 | [x] | Connexion à la base configurée et testée | | Fait| |
-| [ ] | Répartition des tâches entre les deux membres du binôme | | À faire | |
-| [ ] | Lecture complète du sujet et liste des questions au besoin | | À faire | |
+| [x] | Répartition des tâches entre les deux membres du binôme | | Fait | |
+| [] | Lecture complète du sujet et liste des questions au besoin | | En Cours | |
 
 ## 1. Conception de la base de données
 
 | ✔ | Tâche | Qui | Statut | Remarque |
 |---|---|---|---|---|
-| [ ] | Règles de gestion listées (livreur change de moto d'un jour à l'autre, jamais en cours de tournée) | | À faire | |
-| [ ] | Modèle conceptuel de données (MCD) dessiné | | À faire | |
-| [ ] | Modèle logique de données (MLD) rédigé | | À faire | |
-| [ ] | Tables de référence : motos, livreurs, dépôts, zones de livraison | | À faire | |
-| [ ] | Distance en km définie par couple (dépôt de départ, zone de livraison) | | À faire | |
-| [ ] | Table des tournées : début, fin, recette, carburant, moto, livreur, dépôt, zone | | À faire | |
-| [ ] | Table des pannes de moto (date de début, date de fin) | | À faire | |
-| [ ] | Paramètres du salaire : versement minimum par moto, pourcentages 25 % et 8 % (historisés) | | À faire | |
+| [ ] | Règles de gestion listées (livreur change de moto d'un jour à l'autre, jamais en cours de tournée) |Karl| À faire | |
+| [ ] | Modèle conceptuel de données (MCD) dessiné |Karl| À faire | |
+| [ ] | Modèle logique de données (MLD) rédigé |Karl| À faire | |
+| [ ] | Tables de référence : motos, livreurs, dépôts, zones de livraison |Karl| À faire | |
+| [ ] | Distance en km définie par couple (dépôt de départ, zone de livraison) |Karl| À faire | |
+| [ ] | Table des tournées : début, fin, recette, carburant, moto, livreur, dépôt, zone |Karl| À faire | |
+| [ ] | Table des pannes de moto (date de début, date de fin) |Karl | À faire | |
+| [ ] | Paramètres du salaire : versement minimum par moto, pourcentages 25 % et 8 % (historisés) |Karl| À faire | |
 
 Livrables de cette partie : schéma (image ou PDF) et script `create_tables.sql` dans le dépôt.
 
@@ -71,34 +71,34 @@ Livrables de cette partie : schéma (image ou PDF) et script `create_tables.sql`
 
 | ✔ | Tâche | Qui | Statut | Remarque |
 |---|---|---|---|---|
-| [ ] | Script `insert_data.sql` créé | | À faire | |
-| [ ] | Au moins 4 motos et 4 livreurs | | À faire | |
-| [ ] | Au moins 2 dépôts et 4 zones (ex : Analakely, Ivandry) avec distances | | À faire | |
-| [ ] | Tournées réparties sur au moins 2 mois, avec plusieurs tournées par jour | | À faire | |
-| [ ] | Cas particuliers présents : un livreur sur deux motos à deux jours différents | | À faire | |
-| [ ] | Pannes insérées, dont une qui chevauche deux mois | | À faire | |
+| [ ] | Script `insert_data.sql` créé |Amboara| À faire | |
+| [ ] | Au moins 4 motos et 4 livreurs |Amboara | À faire | |
+| [ ] | Au moins 2 dépôts et 4 zones (ex : Analakely, Ivandry) avec distances |Amboara| À faire | |
+| [ ] | Tournées réparties sur au moins 2 mois, avec plusieurs tournées par jour |Amboara| À faire | |
+| [ ] | Cas particuliers présents : un livreur sur deux motos à deux jours différents |Amboara| À faire | |
+| [ ] | Pannes insérées, dont une qui chevauche deux mois |Amboara| À faire | |
 
 ## 3. Saisie des tournées
 
 | ✔ | Tâche | Qui | Statut | Remarque |
 |---|---|---|---|---|
-| [ ] | Formulaire de saisie : date et heure de début | | À faire | |
-| [ ] | Formulaire de saisie : date et heure de fin | | À faire | |
-| [ ] | Formulaire de saisie : montant de la recette (frais de livraison encaissés) | | À faire | |
-| [ ] | Formulaire de saisie : montant du carburant | | À faire | |
-| [ ] | Contrôle : un livreur ne change pas de moto en cours de tournée, et la fin est postérieure au début | | À faire | |
+| [ ] | Formulaire de saisie : date et heure de début |Amboara| À faire | |
+| [ ] | Formulaire de saisie : date et heure de fin |Amboara| À faire | |
+| [ ] | Formulaire de saisie : montant de la recette (frais de livraison encaissés) |Amboara| À faire | |
+| [ ] | Formulaire de saisie : montant du carburant |Amboara| À faire | |
+| [ ] | Contrôle : un livreur ne change pas de moto en cours de tournée, et la fin est postérieure au début |Amboara| À faire | |
 
 ## 4. Requêtes : bénéfices et rentabilité
 
 | ✔ | Tâche | Qui | Statut | Remarque |
 |---|---|---|---|---|
-| [ ] | 1. Liste par jour des motos et du livreur correspondant | | À faire | |
-| [ ] | 1.a Colonne « kilomètres effectués » | | À faire | |
-| [ ] | 1.b Colonne « montant recette » | | À faire | |
-| [ ] | 1.c Colonne « montant carburant » | | À faire | |
-| [ ] | 2. Total du montant bénéfice par moto, avec bénéfice = recette − carburant | | À faire | |
-| [ ] | 3. Total du montant bénéfice par jour | | À faire | |
-| [ ] | 4. Tournées les plus rentables par jour | | À faire | |
+| [ ] | 1. Liste par jour des motos et du livreur correspondant |Karl | À faire | |
+| [ ] | 1.a Colonne « kilomètres effectués » |Karl| À faire | |
+| [ ] | 1.b Colonne « montant recette » |Karl| À faire | |
+| [ ] | 1.c Colonne « montant carburant » |Karl| À faire | |
+| [ ] | 2. Total du montant bénéfice par moto, avec bénéfice = recette − carburant |Karl| À faire | |
+| [ ] | 3. Total du montant bénéfice par jour |Karl| À faire | |
+| [ ] | 4. Tournées les plus rentables par jour |Karl| À faire | |
 
 Livrable : fichier `requetes.sql` contenant les requêtes numérotées comme dans le sujet.
 
@@ -106,23 +106,23 @@ Livrable : fichier `requetes.sql` contenant les requêtes numérotées comme dan
 
 | ✔ | Tâche | Qui | Statut | Remarque |
 |---|---|---|---|---|
-| [ ] | Saisie d'une période de panne pour une moto | | À faire | |
-| [ ] | 1. Motos disponibles à une date donnée (non en panne à cette date) | | À faire | |
-| [ ] | 2. Taux de pannes par mois et par moto, en pourcentage (base : 25 jours de travail par mois) | | À faire | |
-| [ ] | Cas testé : panne à cheval sur deux mois | | À faire | |
-| [ ] | Résultats vérifiés à la main sur un exemple | | À faire | |
+| [ ] | Saisie d'une période de panne pour une moto |Amboara| À faire | |
+| [ ] | 1. Motos disponibles à une date donnée (non en panne à cette date) |Amboara| À faire | |
+| [ ] | 2. Taux de pannes par mois et par moto, en pourcentage (base : 25 jours de travail par mois) |Amboara| À faire | |
+| [ ] | Cas testé : panne à cheval sur deux mois |Amboara| À faire | |
+| [ ] | Résultats vérifiés à la main sur un exemple |Amboara| À faire | |
 
 ## 6. Salaire des livreurs
 
 | ✔ | Tâche | Qui | Statut | Remarque |
 |---|---|---|---|---|
-| [ ] | Saisie du versement minimum par moto | | À faire | |
-| [ ] | Versement du jour = total des recettes de la moto pour la journée | | À faire | |
-| [ ] | Règle : 25 % du versement si versement ≥ minimum | | À faire | |
-| [ ] | Règle : 8 % du versement si versement < minimum | | À faire | |
-| [ ] | Pourcentages (25 % et 8 %) modifiables depuis l'application | | À faire | |
-| [ ] | Affichage du salaire journalier de chaque livreur | | À faire | |
-| [ ] | Vérification : après modification des pourcentages, les anciens salaires restent inchangés | | À faire | |
+| [ ] | Saisie du versement minimum par moto |Amboara| À faire | |
+| [ ] | Versement du jour = total des recettes de la moto pour la journée |Amboara| À faire | |
+| [ ] | Règle : 25 % du versement si versement ≥ minimum |Amboara| À faire | |
+| [ ] | Règle : 8 % du versement si versement < minimum |Amboara| À faire | |
+| [ ] | Pourcentages (25 % et 8 %) modifiables depuis l'application |Amboara| À faire | |
+| [ ] | Affichage du salaire journalier de chaque livreur |Amboara| À faire | |
+| [ ] | Vérification : après modification des pourcentages, les anciens salaires restent inchangés |Amboara| À faire | |
 
 Indice de conception : conserver l'historique des paramètres avec une date d'application, ou enregistrer le pourcentage utilisé au moment du calcul.
 
@@ -130,23 +130,23 @@ Indice de conception : conserver l'historique des paramètres avec une date d'ap
 
 | ✔ | Tâche | Qui | Statut | Remarque |
 |---|---|---|---|---|
-| [ ] | Routes définies et documentées | | À faire | |
-| [ ] | Page liste journalière motos / livreurs (requête 1) | | À faire | |
-| [ ] | Pages bénéfice par moto et bénéfice par jour (requêtes 2 et 3) | | À faire | |
-| [ ] | Page des tournées les plus rentables par jour (requête 4) | | À faire | |
-| [ ] | Pages pannes : saisie, motos disponibles, taux de pannes | | À faire | |
-| [ ] | Page salaire journalier et page de paramétrage des pourcentages | | À faire | |
-| [ ] | Navigation entre les pages (menu) | | À faire | |
+| [ ] | Routes définies et documentées |Amboara| À faire | |
+| [ ] | Page liste journalière motos / livreurs (requête 1) |Amboara| À faire | |
+| [ ] | Pages bénéfice par moto et bénéfice par jour (requêtes 2 et 3) |Amboara| À faire | |
+| [ ] | Page des tournées les plus rentables par jour (requête 4) |Amboara| À faire | |
+| [ ] | Pages pannes : saisie, motos disponibles, taux de pannes |Amboara| À faire | |
+| [ ] | Page salaire journalier et page de paramétrage des pourcentages |Amboara| À faire | |
+| [ ] | Navigation entre les pages (menu) |Amboara| À faire | |
 
 ## 8. Finalisation
 
 | ✔ | Tâche | Qui | Statut | Remarque |
 |---|---|---|---|---|
-| [ ] | Application testée de bout en bout avec le jeu de données | | À faire | |
-| [ ] | Dépôt propre : `create_tables.sql`, `insert_data.sql`, `requetes.sql`, schéma, `README.md` | | À faire | |
-| [ ] | `README.md` : installation, identifiants de test, répartition du travail | | À faire | |
-| [ ] | Dernier commit poussé avant l'heure limite | | À faire | |
-| [ ] | Les deux membres du binôme sont capables d'expliquer toutes les requêtes | | À faire | |
+| [ ] | Application testée de bout en bout avec le jeu de données |Amboara| À faire | |
+| [ ] | Dépôt propre : `create_tables.sql`, `insert_data.sql`, `requetes.sql`, schéma, `README.md` |Amboara| À faire | |
+| [ ] | `README.md` : installation, identifiants de test, répartition du travail |Amboara| À faire | |
+| [ ] | Dernier commit poussé avant l'heure limite |Amboara| À faire | |
+| [ ] | Les deux membres du binôme sont capables d'expliquer toutes les requêtes |Amboara| À faire | |
 
 ---
 
@@ -154,7 +154,7 @@ Indice de conception : conserver l'historique des paramètres avec une date d'ap
 
 | Date | Travail réalisé | Difficultés rencontrées | Prochaine étape |
 |---|---|---|---|
-| | | | |
+|14/12/2026|Preparation||Conception de la base|
 | | | | |
 | | | | |
 
