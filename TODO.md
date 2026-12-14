@@ -30,7 +30,7 @@
 | Partie | Progression (cases cochées / total) |
 |---|---|
 | 0. Préparation | 4/ 6 |
-| 1. Conception de la base | / 8 |
+| 1. Conception de la base | 7 / 8 |
 | 2. Jeu de données de test |1/ 6 |
 | 3. Saisie des tournées | / 5 |
 | 4. Requêtes : bénéfices et rentabilité | / 6 |
@@ -58,11 +58,11 @@
 |---|---|---|---|---|
 | [x] | Règles de gestion listées (livreur change de moto d'un jour à l'autre, jamais en cours de tournée) |Amboara| Fait | |
 | [x] | Modèle conceptuel de données (MCD) dessiné |Amboara| Fait | generation de l image par gemini |
-| [ ] | Modèle logique de données (MLD) rédigé |Karl| À faire | |
-| [ ] | Tables de référence : motos, livreurs, dépôts, zones de livraison |Karl| À faire | |
-| [ ] | Distance en km définie par couple (dépôt de départ, zone de livraison) |Karl| À faire | |
-| [ ] | Table des tournées : début, fin, recette, carburant, moto, livreur, dépôt, zone |Karl| À faire | |
-| [ ] | Table des pannes de moto (date de début, date de fin) |Karl | À faire | |
+| [X] | Modèle logique de données (MLD) rédigé |Karl| Fait | |
+| [X] | Tables de référence : motos, livreurs, dépôts, zones de livraison |Karl| Fait | |
+| [X] | Distance en km définie par couple (dépôt de départ, zone de livraison) |Karl| Fait | |
+| [X] | Table des tournées : début, fin, recette, carburant, moto, livreur, dépôt, zone | Karl | Fait | |
+| [X] | Table des pannes de moto (date de début, date de fin) |Karl | Fait | |
 | [ ] | Paramètres du salaire : versement minimum par moto, pourcentages 25 % et 8 % (historisés) |Karl| À faire | |
 
 Livrables de cette partie : schéma (image ou PDF) et script `create_tables.sql` dans le dépôt.
