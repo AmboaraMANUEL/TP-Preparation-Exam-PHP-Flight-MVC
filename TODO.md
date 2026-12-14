@@ -15,9 +15,9 @@
 
 | Champ | Valeur |
 |---|---|
-| Étudiant 1 : nom, prénom | |
-| Étudiant 1 : numéro étudiant | |
-| Étudiant 1 : user Git | |
+| Étudiant 1 : nom, prénom |RAJERY Karl Michaël Théodore |
+| Étudiant 1 : numéro étudiant |ETU004720 |
+| Étudiant 1 : user Git |karlrajery |
 | Étudiant 2 : nom, prénom |RANDRIANARISOA ANDRIAMPANIRY Amboara Manuel |
 | Étudiant 2 : numéro étudiant |ETU004755 |
 | Étudiant 2 : user Git |AmboaraMANUEL  |
