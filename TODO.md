@@ -56,7 +56,7 @@
 
 | ✔ | Tâche | Qui | Statut | Remarque |
 |---|---|---|---|---|
-| [ ] | Règles de gestion listées (livreur change de moto d'un jour à l'autre, jamais en cours de tournée) |Amboara| En cours | |
+| [] | Règles de gestion listées (livreur change de moto d'un jour à l'autre, jamais en cours de tournée) |Amboara| En cours | |
 | [ ] | Modèle conceptuel de données (MCD) dessiné |Karl| À faire | |
 | [ ] | Modèle logique de données (MLD) rédigé |Karl| À faire | |
 | [ ] | Tables de référence : motos, livreurs, dépôts, zones de livraison |Karl| À faire | |
