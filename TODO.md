@@ -72,7 +72,7 @@ Livrables de cette partie : schéma (image ou PDF) et script `create_tables.sql`
 | ✔ | Tâche | Qui | Statut | Remarque |
 |---|---|---|---|---|
 | [x] | Script `insert_data.sql` créé |Amboara| Fait | |
-| [ ] | Au moins 4 motos et 4 livreurs |Amboara | À faire | |
+| [x] | Au moins 4 motos et 4 livreurs |Amboara | Fait | |
 | [ ] | Au moins 2 dépôts et 4 zones (ex : Analakely, Ivandry) avec distances |Amboara| À faire | |
 | [ ] | Tournées réparties sur au moins 2 mois, avec plusieurs tournées par jour |Amboara| À faire | |
 | [ ] | Cas particuliers présents : un livreur sur deux motos à deux jours différents |Amboara| À faire | |
