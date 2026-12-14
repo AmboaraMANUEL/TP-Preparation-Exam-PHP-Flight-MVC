@@ -31,7 +31,7 @@
 |---|---|
 | 0. Préparation | 4/ 6 |
 | 1. Conception de la base | 7 / 8 |
-| 2. Jeu de données de test |1/ 6 |
+| 2. Jeu de données de test |6/ 6 |
 | 3. Saisie des tournées | / 5 |
 | 4. Requêtes : bénéfices et rentabilité | / 6 |
 | 5. Pannes et disponibilité | / 5 |
@@ -73,10 +73,10 @@ Livrables de cette partie : schéma (image ou PDF) et script `create_tables.sql`
 |---|---|---|---|---|
 | [x] | Script `insert_data.sql` créé |Amboara| Fait | |
 | [x] | Au moins 4 motos et 4 livreurs |Amboara | Fait | |
-| [ ] | Au moins 2 dépôts et 4 zones (ex : Analakely, Ivandry) avec distances |Amboara| À faire | |
-| [ ] | Tournées réparties sur au moins 2 mois, avec plusieurs tournées par jour |Amboara| À faire | |
-| [ ] | Cas particuliers présents : un livreur sur deux motos à deux jours différents |Amboara| À faire | |
-| [ ] | Pannes insérées, dont une qui chevauche deux mois |Amboara| À faire | |
+| [x] | Au moins 2 dépôts et 4 zones (ex : Analakely, Ivandry) avec distances |Amboara| Fait | |
+| [x] | Tournées réparties sur au moins 2 mois, avec plusieurs tournées par jour |Amboara| Fait | |
+| [x] | Cas particuliers présents : un livreur sur deux motos à deux jours différents |Amboara| Fait | |
+| [x] | Pannes insérées, dont une qui chevauche deux mois |Amboara| Fait | |
 
 ## 3. Saisie des tournées
 
