@@ -31,7 +31,7 @@
 |---|---|
 | 0. Préparation | 4/ 6 |
 | 1. Conception de la base | / 8 |
-| 2. Jeu de données de test | / 6 |
+| 2. Jeu de données de test |1/ 6 |
 | 3. Saisie des tournées | / 5 |
 | 4. Requêtes : bénéfices et rentabilité | / 6 |
 | 5. Pannes et disponibilité | / 5 |
@@ -71,7 +71,7 @@ Livrables de cette partie : schéma (image ou PDF) et script `create_tables.sql`
 
 | ✔ | Tâche | Qui | Statut | Remarque |
 |---|---|---|---|---|
-| [ ] | Script `insert_data.sql` créé |Amboara| À faire | |
+| [x] | Script `insert_data.sql` créé |Amboara| Fait | |
 | [ ] | Au moins 4 motos et 4 livreurs |Amboara | À faire | |
 | [ ] | Au moins 2 dépôts et 4 zones (ex : Analakely, Ivandry) avec distances |Amboara| À faire | |
 | [ ] | Tournées réparties sur au moins 2 mois, avec plusieurs tournées par jour |Amboara| À faire | |
