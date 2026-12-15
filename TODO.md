@@ -22,18 +22,18 @@
 | Étudiant 2 : numéro étudiant |ETU004755 |
 | Étudiant 2 : user Git |AmboaraMANUEL  |
 | SGBD choisi (MySQL ou PostgreSQL) | MySQl |
-| Lien du dépôt Git | https://github.com/AmboaraMANUEL/TP-Preparation-Exam-PHP-Flight-MVC|
-| Date de dernière mise à jour | |
+| Lien du dépôt Git | https://github.com/AmboaraMANUEL/TP-Preparation-Exam-PHP-Flight-MVC |
+| Date de dernière mise à jour | 15/12/2026 |
 
 ## Avancement global
 
 | Partie | Progression (cases cochées / total) |
 |---|---|
-| 0. Préparation | 4/ 6 |
-| 1. Conception de la base | 7 / 8 |
+| 0. Préparation | 5 / 6 |
+| 1. Conception de la base | 8 / 8 |
 | 2. Jeu de données de test |6/ 6 |
-| 3. Saisie des tournées |3 / 5 |
-| 4. Requêtes : bénéfices et rentabilité |6 / 6 |
+| 3. Saisie des tournées | 5 / 5 |
+| 4. Requêtes : bénéfices et rentabilité | 7 / 7 |
 | 5. Pannes et disponibilité | / 5 |
 | 6. Salaire des livreurs | / 7 |
 | 7. Application web (Flight MVC) | / 7 |
@@ -45,12 +45,12 @@
 
 | ✔ | Tâche | Qui | Statut | Remarque |
 |---|---|---|---|---|
-| [ ] | Dépôt Git créé et partagé avec l'enseignant | | À faire | |
+| [x] | Dépôt Git créé et partagé avec l'enseignant | | Fait | |
 | [X] | Projet Flight MVC installé (`composer install`) et page d'accueil affichée | Karl | Fait | |
 | [X] | Structure MVC en place (`controllers`, `models`, `views`, `config`) | Karl | Fait | |
 | [x] | Connexion à la base configurée et testée |Amboara | Fait| |
 | [x] | Répartition des tâches entre les deux membres du binôme | Amboara et Karl | Fait | N'est pas définitif , peu être modifié au cours du projet|
-| [] | Lecture complète du sujet et liste des questions au besoin | | En Cours | |
+| [ ] | Lecture complète du sujet et liste des questions au besoin | | En Cours | |
 
 ## 1. Conception de la base de données
 
@@ -63,7 +63,7 @@
 | [X] | Distance en km définie par couple (dépôt de départ, zone de livraison) |Karl| Fait | |
 | [X] | Table des tournées : début, fin, recette, carburant, moto, livreur, dépôt, zone | Karl | Fait | |
 | [X] | Table des pannes de moto (date de début, date de fin) |Karl | Fait | |
-| [ ] | Paramètres du salaire : versement minimum par moto, pourcentages 25 % et 8 % (historisés) |Karl| À faire | |
+| [x] | Paramètres du salaire : versement minimum par moto, pourcentages 25 % et 8 % (historisés) |Karl| Fait | |
 
 Livrables de cette partie : schéma (image ou PDF) et script `create_tables.sql` dans le dépôt.
 
@@ -82,11 +82,11 @@ Livrables de cette partie : schéma (image ou PDF) et script `create_tables.sql`
 
 | ✔ | Tâche | Qui | Statut | Remarque |
 |---|---|---|---|---|
-| [X] | Formulaire de saisie : date et heure de début |Amboara| À faire | |
-| [ ] | Formulaire de saisie : date et heure de fin |Amboara| À faire | |
-| [X] | Formulaire de saisie : montant de la recette (frais de livraison encaissés) |Amboara| À faire | |
-| [X] | Formulaire de saisie : montant du carburant |Amboara| À faire | |
-| [ ] | Contrôle : un livreur ne change pas de moto en cours de tournée, et la fin est postérieure au début |Amboara| À faire | |
+| [x] | Formulaire de saisie : date et heure de début |Amboara| Fait | |
+| [x] | Formulaire de saisie : date et heure de fin |Amboara| Fait | |
+| [x] | Formulaire de saisie : montant de la recette (frais de livraison encaissés) |Amboara| Fait | |
+| [x] | Formulaire de saisie : montant du carburant |Amboara| Fait | |
+| [x] | Contrôle : un livreur ne change pas de moto en cours de tournée, et la fin est postérieure au début |Amboara| Fait | |
 
 ## 4. Requêtes : bénéfices et rentabilité
 

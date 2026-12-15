@@ -72,9 +72,9 @@ CREATE TABLE versements_minimum (
 
 CREATE TABLE parametres_salaire (
     effet_date DATE PRIMARY KEY,
-    taux_1 DECIMAL(5,2) NOT NULL,             
-    taux_2 DECIMAL(5,2) NOT NULL,             
-    CONSTRAINT ck_parametres_taux CHECK (taux_1 BETWEEN 0 AND 100 AND taux_2 BETWEEN 0 AND 100)
+    taux_atteint DECIMAL(5,2) NOT NULL,       -- 25 % : versement >= minimum
+    taux_non_atteint DECIMAL(5,2) NOT NULL,   -- 8 % : versement < minimum
+    CONSTRAINT ck_parametres_taux CHECK (taux_atteint BETWEEN 0 AND 100 AND taux_non_atteint BETWEEN 0 AND 100)
 );
 
 -- CREATE INDEX idx_tournees_moto_debut ON tournees (moto_id, debut);

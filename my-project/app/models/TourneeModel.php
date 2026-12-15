@@ -17,6 +17,14 @@ class TourneeModel{
             $erreurs[] = "La tournee doit commencer et finir le même jour";
         }
 
+        // livreur et moto doivent exister
+        if (!$db->fetchField('SELECT COUNT(*) FROM livreurs WHERE id = ?', [$t['livreur_id']])) {
+            $erreurs[] = "Livreur introuvable.";
+        }
+        if (!$db->fetchField('SELECT COUNT(*) FROM motos WHERE id = ?', [$t['moto_id']])) {
+            $erreurs[] = "Moto introuvable.";
+        }
+
         // le couple (dépôt, zone) doit exister
         if (!$db->fetchField('SELECT COUNT(*) FROM distances WHERE depot_id = ? AND zone_id = ?',
                              [$t['depot_id'], $t['zone_id']])) {

@@ -1,0 +1,1220 @@
+diff --git a/TODO.md b/TODO.md
+index 26a9011..a871615 100755
+--- a/TODO.md
++++ b/TODO.md
+@@ -22,18 +22,18 @@
+ | Étudiant 2 : numéro étudiant |ETU004755 |
+ | Étudiant 2 : user Git |AmboaraMANUEL  |
+ | SGBD choisi (MySQL ou PostgreSQL) | MySQl |
+-| Lien du dépôt Git | https://github.com/AmboaraMANUEL/TP-Preparation-Exam-PHP-Flight-MVC|
+-| Date de dernière mise à jour | |
++| Lien du dépôt Git | https://github.com/AmboaraMANUEL/TP-Preparation-Exam-PHP-Flight-MVC |
++| Date de dernière mise à jour | 15/12/2026 |
+ 
+ ## Avancement global
+ 
+ | Partie | Progression (cases cochées / total) |
+ |---|---|
+-| 0. Préparation | 4/ 6 |
+-| 1. Conception de la base | 7 / 8 |
++| 0. Préparation | 5 / 6 |
++| 1. Conception de la base | 8 / 8 |
+ | 2. Jeu de données de test |6/ 6 |
+-| 3. Saisie des tournées |3 / 5 |
+-| 4. Requêtes : bénéfices et rentabilité |6 / 6 |
++| 3. Saisie des tournées | 5 / 5 |
++| 4. Requêtes : bénéfices et rentabilité | 7 / 7 |
+ | 5. Pannes et disponibilité | / 5 |
+ | 6. Salaire des livreurs | / 7 |
+ | 7. Application web (Flight MVC) | / 7 |
+@@ -45,12 +45,12 @@
+ 
+ | ✔ | Tâche | Qui | Statut | Remarque |
+ |---|---|---|---|---|
+-| [ ] | Dépôt Git créé et partagé avec l'enseignant | | À faire | |
++| [x] | Dépôt Git créé et partagé avec l'enseignant | | Fait | |
+ | [X] | Projet Flight MVC installé (`composer install`) et page d'accueil affichée | Karl | Fait | |
+ | [X] | Structure MVC en place (`controllers`, `models`, `views`, `config`) | Karl | Fait | |
+ | [x] | Connexion à la base configurée et testée |Amboara | Fait| |
+ | [x] | Répartition des tâches entre les deux membres du binôme | Amboara et Karl | Fait | N'est pas définitif , peu être modifié au cours du projet|
+-| [] | Lecture complète du sujet et liste des questions au besoin | | En Cours | |
++| [ ] | Lecture complète du sujet et liste des questions au besoin | | En Cours | |
+ 
+ ## 1. Conception de la base de données
+ 
+@@ -63,7 +63,7 @@
+ | [X] | Distance en km définie par couple (dépôt de départ, zone de livraison) |Karl| Fait | |
+ | [X] | Table des tournées : début, fin, recette, carburant, moto, livreur, dépôt, zone | Karl | Fait | |
+ | [X] | Table des pannes de moto (date de début, date de fin) |Karl | Fait | |
+-| [ ] | Paramètres du salaire : versement minimum par moto, pourcentages 25 % et 8 % (historisés) |Karl| À faire | |
++| [x] | Paramètres du salaire : versement minimum par moto, pourcentages 25 % et 8 % (historisés) |Karl| Fait | |
+ 
+ Livrables de cette partie : schéma (image ou PDF) et script `create_tables.sql` dans le dépôt.
+ 
+@@ -82,11 +82,11 @@ Livrables de cette partie : schéma (image ou PDF) et script `create_tables.sql`
+ 
+ | ✔ | Tâche | Qui | Statut | Remarque |
+ |---|---|---|---|---|
+-| [X] | Formulaire de saisie : date et heure de début |Amboara| À faire | |
+-| [ ] | Formulaire de saisie : date et heure de fin |Amboara| À faire | |
+-| [X] | Formulaire de saisie : montant de la recette (frais de livraison encaissés) |Amboara| À faire | |
+-| [X] | Formulaire de saisie : montant du carburant |Amboara| À faire | |
+-| [ ] | Contrôle : un livreur ne change pas de moto en cours de tournée, et la fin est postérieure au début |Amboara| À faire | |
++| [x] | Formulaire de saisie : date et heure de début |Amboara| Fait | |
++| [x] | Formulaire de saisie : date et heure de fin |Amboara| Fait | |
++| [x] | Formulaire de saisie : montant de la recette (frais de livraison encaissés) |Amboara| Fait | |
++| [x] | Formulaire de saisie : montant du carburant |Amboara| Fait | |
++| [x] | Contrôle : un livreur ne change pas de moto en cours de tournée, et la fin est postérieure au début |Amboara| Fait | |
+ 
+ ## 4. Requêtes : bénéfices et rentabilité
+ 
+diff --git a/my-project/.cursor/rules/project-overview.mdc b/my-project/.cursor/rules/project-overview.mdc
+deleted file mode 100644
+index 98ed87a..0000000
+--- a/my-project/.cursor/rules/project-overview.mdc
++++ /dev/null
+@@ -1,182 +0,0 @@
+-# FlightPHP Skeleton Project Instructions
+-
+-This document provides guidelines and best practices for structuring and developing a project using the FlightPHP framework.
+-
+-## Instructions for AI Coding Assistants
+-
+-As you are developing this project, follow these guidelines as close as you can. If you are unsure about something, ask for clarification before proceeding. You should feel 95% confident in the coding decisions that you make, but allow yourself an offramp if you are not sure about something to ask questions.
+-
+-## Project Structure
+-
+-Organize your project as follows:
+-
+-project-root/
+-│
+-├── app/                # Application-specific code
+-│   ├── commands/       # Custom CLI commands for Runway (built using adhocore/cli)
+-│   ├── config/         # Configuration files (database, app settings, routes)
+-│                       # Key files in this folder:
+-│                       #   - bootstrap.php: Bootstraps and connects the files in the config folder.
+-│                       #   - routes.php: Route definitions.
+-│                       #   - services.php: Service definitions (where config variables are used and injected).
+-│   ├── controllers/    # Route controllers (e.g., HomeController.php)
+-│   ├── logic/          # (For large projects) Business logic classes/services, called from controllers
+-│   ├── middlewares/    # Custom middleware classes/functions
+-│   ├── models/         # Data models (if needed, usually using flightphp/active-record)
+-│   ├── utils/          # Utility/helper functions
+-│   └── views/          # View templates (if using)
+-│
+-├── public/             # Web root (index.php, assets, etc.)
+-│
+-├── vendor/             # Composer dependencies
+-│
+-├── tests/              # Unit and integration tests
+-│
+-├── composer.json       # Composer config
+-│
+-└── README.md           # Project overview
+-
+-## Development Guidelines
+-
+-- **Controllers:** Place all route-handling logic in `app/controllers/`. Each controller should handle a specific resource or feature. For large projects, move business logic out of controllers and into the `app/logic/` directory as dedicated classes/services, and call them from your controllers. Use appropriate namespaces for organization. By default, all controllers inject the `Engine $app` variable unless this project has its own dependency injection handler.
+-- **Namespaces:** Use lowercase namespaces for all classes in the `app/` directory. For example, `app/controllers/HomeController.php` should have the namespace `app\controllers`.
+-- **Middlewares:** Store reusable middleware in `app/middlewares/`. Register them in your bootstrap or route files.
+-- **Utils:** Place helper functions and utilities in `app/utils/`.
+-- **Models:** If your app uses data models, keep them in `app/models/`.
+-- **Views:** Store templates in `app/views/` if using a templating engine.
+-- **Config:** Use the `app/config/` directory for configuration files. The main config file is `config.php`, which should be created by copying `config_sample.php` and updating as needed. In other main bootstrap files like bootstrap, and services.php, the $config variable is available to use to access configuration values.
+-- **Public:** Only expose the `public/` directory to the web server. All requests should go through `public/index.php`.
+-- **Environment:** Do not use .env files; all configuration should be managed in `app/config/config.php`.
+-- **Routes:** Define routes in `app/config/routes.php`. Use the `$router->map()` method to register routes with all request methods or `$router->get()` for `GET $router->post()` for POST etc. and associate them with controller methods. Best practice for defining the controller is [ MyController::class, 'myMethod' ].
+-
+-## Getting Started
+-
+-1. Clone the repository and run `composer install`.
+-2. Copy `app/config/config_sample.php` to `app/config/config.php` and update configuration values as needed.
+-3. Set your web server's document root to the `public/` directory.
+-4. Add new controllers, middlewares, and utilities as needed, following the structure above.
+-5. Register routes and middlewares in your bootstrap file (usually `public/index.php`).
+-
+-## CLI Commands
+-
+-Flight projects can include custom CLI commands to automate tasks such as migrations, seeding, or maintenance. The recommended CLI tool is [flightphp/runway](https://github.com/flightphp/runway), which builds on the [adhocore/cli](https://github.com/adhocore/cli) package (not Symfony Console).
+-
+-- Place your custom command classes in the `app/commands/` directory.
+-- Runway will automatically discover and register commands from this directory.
+-- All CLI commands should be built using the adhocore/cli package (do not use Symfony Console).
+-- Use CLI commands to manage your application, generate code, or perform routine tasks.
+-
+-Refer to the Runway documentation for details on creating and using custom commands with adhocore/cli.
+-
+-## Additional Tips
+-
+-- Keep controllers focused and small; delegate global or common logic to `app/utils/` when possible. For large projects, move business logic to `app/logic/` and use appropriate namespaces.
+-- Write tests for class files in the `tests/` directory.
+-- Use Composer for dependency management.
+-- Document your code and update the README as your project evolves.
+-- **Favor simplicity and minimalism:** Keep your codebase simple and avoid unnecessary abstractions or complexity. Only add dependencies when absolutely necessary, as fewer dependencies mean fewer potential issues and security risks.
+-- **Follow coding standards:** Use PSR1 coding standards and strict comparisons (`===`). Maintain a high level of code quality and consistency throughout your project.
+-- **Test thoroughly:** Regularly run and maintain tests for your codebase. Ensure your application works as expected.
+-
+-For more details, see the README file or visit the FlightPHP documentation.
+-
+-## Suggested Packages
+-
+-Flight is highly extensible. Here are some recommended packages and plugins for common needs:
+-
+-- **ORM / Database:**
+-  - [flightphp/active-record](https://github.com/flightphp/active-record) (official ORM/Mapper)
+-  - [flightphp/core](https://github.com/flightphp/core) PdoWrapper (simple PDO wrapper)
+-  - [byjg/php-migration](https://github.com/byjg/php-migration) (database migrations)
+-- **Session:**
+-  - [flightphp/session](https://github.com/flightphp/session) (official session library)
+-  - [Ghostff/Session](https://github.com/Ghostff/Session) (advanced session manager)
+-- **Permissions:**
+-  - [flightphp/permissions](https://github.com/flightphp/permissions) (official permissions library)
+-- **Caching:**
+-  - [flightphp/cache](https://github.com/flightphp/cache) (official in-file caching)
+-- **CLI:**
+-  - [flightphp/runway](https://github.com/flightphp/runway) (official CLI tool, built on adhocore/cli)
+-- **Cookies:**
+-  - [overclokk/cookie](https://github.com/overclokk/cookie) (cookie management)
+-- **Debugging:**
+-  - [tracy/tracy](https://github.com/nette/tracy) (error handler and debugger)
+-  - [flightphp/tracy-extensions](https://github.com/flightphp/tracy-extensions) (Flight-specific Tracy panels)
+-- **APM (Performance Monitoring):**
+-  - [flightphp/apm](https://github.com/flightphp/apm) (application performance monitoring)
+-- **Encryption:**
+-  - [defuse/php-encryption](https://github.com/defuse/php-encryption) (encryption/decryption)
+-- **Job Queue:**
+-  - [n0nag0n/simple-job-queue](https://github.com/n0nag0n/simple-job-queue) (asynchronous job processing)
+-- **Templating:**
+-  - [latte/latte](https://github.com/nette/latte) (recommended templating engine)
+-  - (Deprecated) flightphp/core View (basic, not recommended for large projects)
+-- **API Documentation:**betaflightphp
+-  - [SwaggerUI](https://github.com/zircote/swagger-php) (Swagger/OpenAPI documentation)
+-  - [FlightPHP OpenAPI Generator](https://daniel-schreiber.de/blog/flightphp-openapi-generator.html) (API-first approach)
+-
+-Choose the packages that best fit your project's needs. Official FlightPHP packages are recommended for core functionality.
+-
+-## Security Best Practices (Condensed)
+-
+-All code must follow secure coding practices. Always treat user input as untrusted. Key requirements:
+-
+-### Cross Site Scripting (XSS)
+-- Always escape user output in views.
+-- Use Flight’s view class or a templating engine (e.g., Latte) for auto-escaping.
+-```php
+-Flight::view()->set('name', $name);
+-Flight::view()->render('template', ['name' => $name]);
+-```
+-
+-### SQL Injection
+-- Never concatenate user input in SQL.
+-- Always use prepared statements or parameterized queries.
+-```php
+-$statement = Flight::db()->prepare('SELECT * FROM users WHERE username = :username');
+-$statement->execute([':username' => $username]);
+-```
+-
+-### CORS
+-- Set CORS headers via utility or middleware before `Flight::start()`.
+-- Only allow trusted origins.
+-```php
+-Flight::before('start', [ (new CorsUtil()), 'set' ]);
+-```
+-
+-### Error Handling
+-- Don’t display sensitive errors in production; log them instead.
+-- Use `Flight::halt()` for controlled responses.
+-```php
+-if (ENVIRONMENT === 'production') {
+-    ini_set('display_errors', 0);
+-    ini_set('log_errors', 1);
+-}
+-Flight::halt(403, 'Access denied');
+-```
+-
+-### Input Sanitization
+-- Sanitize and validate all user input.
+-```php
+-$clean_input = filter_var(Flight::request()->data->input, FILTER_SANITIZE_STRING);
+-```
+-
+-### Password Hashing
+-- Always hash passwords; never store plain text.
+-```php
+-$hashed_password = password_hash($password, PASSWORD_DEFAULT);
+-if (password_verify($password, $stored_hash)) { /* Password matches */ }
+-```
+-
+-### Rate Limiting
+-- Use caching or middleware to limit repeated requests.
+-```php
+-Flight::before('start', function() {
+-    $cache = Flight::cache();
+-    $ip = Flight::request()->ip;
+-    $key = "rate_limit_{$ip}";
+-    $attempts = (int) $cache->retrieve($key);
+-    if ($attempts >= 10) Flight::halt(429, 'Too many requests');
+-    $cache->set($key, $attempts + 1, 60);
+-});
+-```
+diff --git a/my-project/.github/copilot-instructions.md b/my-project/.github/copilot-instructions.md
+deleted file mode 100644
+index 98ed87a..0000000
+--- a/my-project/.github/copilot-instructions.md
++++ /dev/null
+@@ -1,182 +0,0 @@
+-# FlightPHP Skeleton Project Instructions
+-
+-This document provides guidelines and best practices for structuring and developing a project using the FlightPHP framework.
+-
+-## Instructions for AI Coding Assistants
+-
+-As you are developing this project, follow these guidelines as close as you can. If you are unsure about something, ask for clarification before proceeding. You should feel 95% confident in the coding decisions that you make, but allow yourself an offramp if you are not sure about something to ask questions.
+-
+-## Project Structure
+-
+-Organize your project as follows:
+-
+-project-root/
+-│
+-├── app/                # Application-specific code
+-│   ├── commands/       # Custom CLI commands for Runway (built using adhocore/cli)
+-│   ├── config/         # Configuration files (database, app settings, routes)
+-│                       # Key files in this folder:
+-│                       #   - bootstrap.php: Bootstraps and connects the files in the config folder.
+-│                       #   - routes.php: Route definitions.
+-│                       #   - services.php: Service definitions (where config variables are used and injected).
+-│   ├── controllers/    # Route controllers (e.g., HomeController.php)
+-│   ├── logic/          # (For large projects) Business logic classes/services, called from controllers
+-│   ├── middlewares/    # Custom middleware classes/functions
+-│   ├── models/         # Data models (if needed, usually using flightphp/active-record)
+-│   ├── utils/          # Utility/helper functions
+-│   └── views/          # View templates (if using)
+-│
+-├── public/             # Web root (index.php, assets, etc.)
+-│
+-├── vendor/             # Composer dependencies
+-│
+-├── tests/              # Unit and integration tests
+-│
+-├── composer.json       # Composer config
+-│
+-└── README.md           # Project overview
+-
+-## Development Guidelines
+-
+-- **Controllers:** Place all route-handling logic in `app/controllers/`. Each controller should handle a specific resource or feature. For large projects, move business logic out of controllers and into the `app/logic/` directory as dedicated classes/services, and call them from your controllers. Use appropriate namespaces for organization. By default, all controllers inject the `Engine $app` variable unless this project has its own dependency injection handler.
+-- **Namespaces:** Use lowercase namespaces for all classes in the `app/` directory. For example, `app/controllers/HomeController.php` should have the namespace `app\controllers`.
+-- **Middlewares:** Store reusable middleware in `app/middlewares/`. Register them in your bootstrap or route files.
+-- **Utils:** Place helper functions and utilities in `app/utils/`.
+-- **Models:** If your app uses data models, keep them in `app/models/`.
+-- **Views:** Store templates in `app/views/` if using a templating engine.
+-- **Config:** Use the `app/config/` directory for configuration files. The main config file is `config.php`, which should be created by copying `config_sample.php` and updating as needed. In other main bootstrap files like bootstrap, and services.php, the $config variable is available to use to access configuration values.
+-- **Public:** Only expose the `public/` directory to the web server. All requests should go through `public/index.php`.
+-- **Environment:** Do not use .env files; all configuration should be managed in `app/config/config.php`.
+-- **Routes:** Define routes in `app/config/routes.php`. Use the `$router->map()` method to register routes with all request methods or `$router->get()` for `GET $router->post()` for POST etc. and associate them with controller methods. Best practice for defining the controller is [ MyController::class, 'myMethod' ].
+-
+-## Getting Started
+-
+-1. Clone the repository and run `composer install`.
+-2. Copy `app/config/config_sample.php` to `app/config/config.php` and update configuration values as needed.
+-3. Set your web server's document root to the `public/` directory.
+-4. Add new controllers, middlewares, and utilities as needed, following the structure above.
+-5. Register routes and middlewares in your bootstrap file (usually `public/index.php`).
+-
+-## CLI Commands
+-
+-Flight projects can include custom CLI commands to automate tasks such as migrations, seeding, or maintenance. The recommended CLI tool is [flightphp/runway](https://github.com/flightphp/runway), which builds on the [adhocore/cli](https://github.com/adhocore/cli) package (not Symfony Console).
+-
+-- Place your custom command classes in the `app/commands/` directory.
+-- Runway will automatically discover and register commands from this directory.
+-- All CLI commands should be built using the adhocore/cli package (do not use Symfony Console).
+-- Use CLI commands to manage your application, generate code, or perform routine tasks.
+-
+-Refer to the Runway documentation for details on creating and using custom commands with adhocore/cli.
+-
+-## Additional Tips
+-
+-- Keep controllers focused and small; delegate global or common logic to `app/utils/` when possible. For large projects, move business logic to `app/logic/` and use appropriate namespaces.
+-- Write tests for class files in the `tests/` directory.
+-- Use Composer for dependency management.
+-- Document your code and update the README as your project evolves.
+-- **Favor simplicity and minimalism:** Keep your codebase simple and avoid unnecessary abstractions or complexity. Only add dependencies when absolutely necessary, as fewer dependencies mean fewer potential issues and security risks.
+-- **Follow coding standards:** Use PSR1 coding standards and strict comparisons (`===`). Maintain a high level of code quality and consistency throughout your project.
+-- **Test thoroughly:** Regularly run and maintain tests for your codebase. Ensure your application works as expected.
+-
+-For more details, see the README file or visit the FlightPHP documentation.
+-
+-## Suggested Packages
+-
+-Flight is highly extensible. Here are some recommended packages and plugins for common needs:
+-
+-- **ORM / Database:**
+-  - [flightphp/active-record](https://github.com/flightphp/active-record) (official ORM/Mapper)
+-  - [flightphp/core](https://github.com/flightphp/core) PdoWrapper (simple PDO wrapper)
+-  - [byjg/php-migration](https://github.com/byjg/php-migration) (database migrations)
+-- **Session:**
+-  - [flightphp/session](https://github.com/flightphp/session) (official session library)
+-  - [Ghostff/Session](https://github.com/Ghostff/Session) (advanced session manager)
+-- **Permissions:**
+-  - [flightphp/permissions](https://github.com/flightphp/permissions) (official permissions library)
+-- **Caching:**
+-  - [flightphp/cache](https://github.com/flightphp/cache) (official in-file caching)
+-- **CLI:**
+-  - [flightphp/runway](https://github.com/flightphp/runway) (official CLI tool, built on adhocore/cli)
+-- **Cookies:**
+-  - [overclokk/cookie](https://github.com/overclokk/cookie) (cookie management)
+-- **Debugging:**
+-  - [tracy/tracy](https://github.com/nette/tracy) (error handler and debugger)
+-  - [flightphp/tracy-extensions](https://github.com/flightphp/tracy-extensions) (Flight-specific Tracy panels)
+-- **APM (Performance Monitoring):**
+-  - [flightphp/apm](https://github.com/flightphp/apm) (application performance monitoring)
+-- **Encryption:**
+-  - [defuse/php-encryption](https://github.com/defuse/php-encryption) (encryption/decryption)
+-- **Job Queue:**
+-  - [n0nag0n/simple-job-queue](https://github.com/n0nag0n/simple-job-queue) (asynchronous job processing)
+-- **Templating:**
+-  - [latte/latte](https://github.com/nette/latte) (recommended templating engine)
+-  - (Deprecated) flightphp/core View (basic, not recommended for large projects)
+-- **API Documentation:**betaflightphp
+-  - [SwaggerUI](https://github.com/zircote/swagger-php) (Swagger/OpenAPI documentation)
+-  - [FlightPHP OpenAPI Generator](https://daniel-schreiber.de/blog/flightphp-openapi-generator.html) (API-first approach)
+-
+-Choose the packages that best fit your project's needs. Official FlightPHP packages are recommended for core functionality.
+-
+-## Security Best Practices (Condensed)
+-
+-All code must follow secure coding practices. Always treat user input as untrusted. Key requirements:
+-
+-### Cross Site Scripting (XSS)
+-- Always escape user output in views.
+-- Use Flight’s view class or a templating engine (e.g., Latte) for auto-escaping.
+-```php
+-Flight::view()->set('name', $name);
+-Flight::view()->render('template', ['name' => $name]);
+-```
+-
+-### SQL Injection
+-- Never concatenate user input in SQL.
+-- Always use prepared statements or parameterized queries.
+-```php
+-$statement = Flight::db()->prepare('SELECT * FROM users WHERE username = :username');
+-$statement->execute([':username' => $username]);
+-```
+-
+-### CORS
+-- Set CORS headers via utility or middleware before `Flight::start()`.
+-- Only allow trusted origins.
+-```php
+-Flight::before('start', [ (new CorsUtil()), 'set' ]);
+-```
+-
+-### Error Handling
+-- Don’t display sensitive errors in production; log them instead.
+-- Use `Flight::halt()` for controlled responses.
+-```php
+-if (ENVIRONMENT === 'production') {
+-    ini_set('display_errors', 0);
+-    ini_set('log_errors', 1);
+-}
+-Flight::halt(403, 'Access denied');
+-```
+-
+-### Input Sanitization
+-- Sanitize and validate all user input.
+-```php
+-$clean_input = filter_var(Flight::request()->data->input, FILTER_SANITIZE_STRING);
+-```
+-
+-### Password Hashing
+-- Always hash passwords; never store plain text.
+-```php
+-$hashed_password = password_hash($password, PASSWORD_DEFAULT);
+-if (password_verify($password, $stored_hash)) { /* Password matches */ }
+-```
+-
+-### Rate Limiting
+-- Use caching or middleware to limit repeated requests.
+-```php
+-Flight::before('start', function() {
+-    $cache = Flight::cache();
+-    $ip = Flight::request()->ip;
+-    $key = "rate_limit_{$ip}";
+-    $attempts = (int) $cache->retrieve($key);
+-    if ($attempts >= 10) Flight::halt(429, 'Too many requests');
+-    $cache->set($key, $attempts + 1, 60);
+-});
+-```
+diff --git a/my-project/.windsurfrules b/my-project/.windsurfrules
+deleted file mode 100644
+index 98ed87a..0000000
+--- a/my-project/.windsurfrules
++++ /dev/null
+@@ -1,182 +0,0 @@
+-# FlightPHP Skeleton Project Instructions
+-
+-This document provides guidelines and best practices for structuring and developing a project using the FlightPHP framework.
+-
+-## Instructions for AI Coding Assistants
+-
+-As you are developing this project, follow these guidelines as close as you can. If you are unsure about something, ask for clarification before proceeding. You should feel 95% confident in the coding decisions that you make, but allow yourself an offramp if you are not sure about something to ask questions.
+-
+-## Project Structure
+-
+-Organize your project as follows:
+-
+-project-root/
+-│
+-├── app/                # Application-specific code
+-│   ├── commands/       # Custom CLI commands for Runway (built using adhocore/cli)
+-│   ├── config/         # Configuration files (database, app settings, routes)
+-│                       # Key files in this folder:
+-│                       #   - bootstrap.php: Bootstraps and connects the files in the config folder.
+-│                       #   - routes.php: Route definitions.
+-│                       #   - services.php: Service definitions (where config variables are used and injected).
+-│   ├── controllers/    # Route controllers (e.g., HomeController.php)
+-│   ├── logic/          # (For large projects) Business logic classes/services, called from controllers
+-│   ├── middlewares/    # Custom middleware classes/functions
+-│   ├── models/         # Data models (if needed, usually using flightphp/active-record)
+-│   ├── utils/          # Utility/helper functions
+-│   └── views/          # View templates (if using)
+-│
+-├── public/             # Web root (index.php, assets, etc.)
+-│
+-├── vendor/             # Composer dependencies
+-│
+-├── tests/              # Unit and integration tests
+-│
+-├── composer.json       # Composer config
+-│
+-└── README.md           # Project overview
+-
+-## Development Guidelines
+-
+-- **Controllers:** Place all route-handling logic in `app/controllers/`. Each controller should handle a specific resource or feature. For large projects, move business logic out of controllers and into the `app/logic/` directory as dedicated classes/services, and call them from your controllers. Use appropriate namespaces for organization. By default, all controllers inject the `Engine $app` variable unless this project has its own dependency injection handler.
+-- **Namespaces:** Use lowercase namespaces for all classes in the `app/` directory. For example, `app/controllers/HomeController.php` should have the namespace `app\controllers`.
+-- **Middlewares:** Store reusable middleware in `app/middlewares/`. Register them in your bootstrap or route files.
+-- **Utils:** Place helper functions and utilities in `app/utils/`.
+-- **Models:** If your app uses data models, keep them in `app/models/`.
+-- **Views:** Store templates in `app/views/` if using a templating engine.
+-- **Config:** Use the `app/config/` directory for configuration files. The main config file is `config.php`, which should be created by copying `config_sample.php` and updating as needed. In other main bootstrap files like bootstrap, and services.php, the $config variable is available to use to access configuration values.
+-- **Public:** Only expose the `public/` directory to the web server. All requests should go through `public/index.php`.
+-- **Environment:** Do not use .env files; all configuration should be managed in `app/config/config.php`.
+-- **Routes:** Define routes in `app/config/routes.php`. Use the `$router->map()` method to register routes with all request methods or `$router->get()` for `GET $router->post()` for POST etc. and associate them with controller methods. Best practice for defining the controller is [ MyController::class, 'myMethod' ].
+-
+-## Getting Started
+-
+-1. Clone the repository and run `composer install`.
+-2. Copy `app/config/config_sample.php` to `app/config/config.php` and update configuration values as needed.
+-3. Set your web server's document root to the `public/` directory.
+-4. Add new controllers, middlewares, and utilities as needed, following the structure above.
+-5. Register routes and middlewares in your bootstrap file (usually `public/index.php`).
+-
+-## CLI Commands
+-
+-Flight projects can include custom CLI commands to automate tasks such as migrations, seeding, or maintenance. The recommended CLI tool is [flightphp/runway](https://github.com/flightphp/runway), which builds on the [adhocore/cli](https://github.com/adhocore/cli) package (not Symfony Console).
+-
+-- Place your custom command classes in the `app/commands/` directory.
+-- Runway will automatically discover and register commands from this directory.
+-- All CLI commands should be built using the adhocore/cli package (do not use Symfony Console).
+-- Use CLI commands to manage your application, generate code, or perform routine tasks.
+-
+-Refer to the Runway documentation for details on creating and using custom commands with adhocore/cli.
+-
+-## Additional Tips
+-
+-- Keep controllers focused and small; delegate global or common logic to `app/utils/` when possible. For large projects, move business logic to `app/logic/` and use appropriate namespaces.
+-- Write tests for class files in the `tests/` directory.
+-- Use Composer for dependency management.
+-- Document your code and update the README as your project evolves.
+-- **Favor simplicity and minimalism:** Keep your codebase simple and avoid unnecessary abstractions or complexity. Only add dependencies when absolutely necessary, as fewer dependencies mean fewer potential issues and security risks.
+-- **Follow coding standards:** Use PSR1 coding standards and strict comparisons (`===`). Maintain a high level of code quality and consistency throughout your project.
+-- **Test thoroughly:** Regularly run and maintain tests for your codebase. Ensure your application works as expected.
+-
+-For more details, see the README file or visit the FlightPHP documentation.
+-
+-## Suggested Packages
+-
+-Flight is highly extensible. Here are some recommended packages and plugins for common needs:
+-
+-- **ORM / Database:**
+-  - [flightphp/active-record](https://github.com/flightphp/active-record) (official ORM/Mapper)
+-  - [flightphp/core](https://github.com/flightphp/core) PdoWrapper (simple PDO wrapper)
+-  - [byjg/php-migration](https://github.com/byjg/php-migration) (database migrations)
+-- **Session:**
+-  - [flightphp/session](https://github.com/flightphp/session) (official session library)
+-  - [Ghostff/Session](https://github.com/Ghostff/Session) (advanced session manager)
+-- **Permissions:**
+-  - [flightphp/permissions](https://github.com/flightphp/permissions) (official permissions library)
+-- **Caching:**
+-  - [flightphp/cache](https://github.com/flightphp/cache) (official in-file caching)
+-- **CLI:**
+-  - [flightphp/runway](https://github.com/flightphp/runway) (official CLI tool, built on adhocore/cli)
+-- **Cookies:**
+-  - [overclokk/cookie](https://github.com/overclokk/cookie) (cookie management)
+-- **Debugging:**
+-  - [tracy/tracy](https://github.com/nette/tracy) (error handler and debugger)
+-  - [flightphp/tracy-extensions](https://github.com/flightphp/tracy-extensions) (Flight-specific Tracy panels)
+-- **APM (Performance Monitoring):**
+-  - [flightphp/apm](https://github.com/flightphp/apm) (application performance monitoring)
+-- **Encryption:**
+-  - [defuse/php-encryption](https://github.com/defuse/php-encryption) (encryption/decryption)
+-- **Job Queue:**
+-  - [n0nag0n/simple-job-queue](https://github.com/n0nag0n/simple-job-queue) (asynchronous job processing)
+-- **Templating:**
+-  - [latte/latte](https://github.com/nette/latte) (recommended templating engine)
+-  - (Deprecated) flightphp/core View (basic, not recommended for large projects)
+-- **API Documentation:**betaflightphp
+-  - [SwaggerUI](https://github.com/zircote/swagger-php) (Swagger/OpenAPI documentation)
+-  - [FlightPHP OpenAPI Generator](https://daniel-schreiber.de/blog/flightphp-openapi-generator.html) (API-first approach)
+-
+-Choose the packages that best fit your project's needs. Official FlightPHP packages are recommended for core functionality.
+-
+-## Security Best Practices (Condensed)
+-
+-All code must follow secure coding practices. Always treat user input as untrusted. Key requirements:
+-
+-### Cross Site Scripting (XSS)
+-- Always escape user output in views.
+-- Use Flight’s view class or a templating engine (e.g., Latte) for auto-escaping.
+-```php
+-Flight::view()->set('name', $name);
+-Flight::view()->render('template', ['name' => $name]);
+-```
+-
+-### SQL Injection
+-- Never concatenate user input in SQL.
+-- Always use prepared statements or parameterized queries.
+-```php
+-$statement = Flight::db()->prepare('SELECT * FROM users WHERE username = :username');
+-$statement->execute([':username' => $username]);
+-```
+-
+-### CORS
+-- Set CORS headers via utility or middleware before `Flight::start()`.
+-- Only allow trusted origins.
+-```php
+-Flight::before('start', [ (new CorsUtil()), 'set' ]);
+-```
+-
+-### Error Handling
+-- Don’t display sensitive errors in production; log them instead.
+-- Use `Flight::halt()` for controlled responses.
+-```php
+-if (ENVIRONMENT === 'production') {
+-    ini_set('display_errors', 0);
+-    ini_set('log_errors', 1);
+-}
+-Flight::halt(403, 'Access denied');
+-```
+-
+-### Input Sanitization
+-- Sanitize and validate all user input.
+-```php
+-$clean_input = filter_var(Flight::request()->data->input, FILTER_SANITIZE_STRING);
+-```
+-
+-### Password Hashing
+-- Always hash passwords; never store plain text.
+-```php
+-$hashed_password = password_hash($password, PASSWORD_DEFAULT);
+-if (password_verify($password, $stored_hash)) { /* Password matches */ }
+-```
+-
+-### Rate Limiting
+-- Use caching or middleware to limit repeated requests.
+-```php
+-Flight::before('start', function() {
+-    $cache = Flight::cache();
+-    $ip = Flight::request()->ip;
+-    $key = "rate_limit_{$ip}";
+-    $attempts = (int) $cache->retrieve($key);
+-    if ($attempts >= 10) Flight::halt(429, 'Too many requests');
+-    $cache->set($key, $attempts + 1, 60);
+-});
+-```
+diff --git a/my-project/README.md b/my-project/README.md
+index f30d0be..0ce72f9 100644
+--- a/my-project/README.md
++++ b/my-project/README.md
+@@ -1,110 +1,28 @@
+-# Flight PHP Skeleton App
++# TP Préparation Examen — Coopérative de livraison à moto (PHP Flight MVC)
+ 
+-Use this skeleton application to quickly setup and start working on a new Flight PHP application. This application uses the latest version of Flight PHP v3.
+-
+-This skeleton is designed to be AI-friendly out of the box, with predefined instructions files for popular AI coding assistants such as GitHub Copilot, Cursor, and Windsurf. This helps streamline development and ensures your project is ready for modern, AI-assisted workflows.
+-
+-This skeleton application was built for Composer. You also could download a zip of this repo, downloading a zip of the [flightphp/core](https://github.com/flightphp/core) repo, and manually autoload the files by running `require('flight/autoload.php')` in your `app/config/# FlightPHP Skeleton Project Instructions
+-
+-This document provides guidelines and best practices for structuring and developing a project using the FlightPHP framework.
++Application de gestion des tournées de livraison à moto, Antananarivo. PHP Flight 3, MySQL.
+ 
+ ## Installation
+ 
+-Run this command from the directory in which you want to install your new Flight PHP application. (this will require PHP 7.4 or newer)
+-
+-```bash
+-composer create-project flightphp/skeleton cool-project-name
+-```
+-
+-Replace `cool-project-name` with the desired directory name for your new application.
+-
+-After you create the project, make sure you go to the `app/config/config.php` and `app/config/services.php` and uncomment the lines related to the database you want to use before you get started.
+-
+-> _Tip: This skeleton includes configuration files for AI coding assistants (Copilot, Cursor, Windsurf) to help you get the most out of AI-driven development tools from the start._
+-
+-### Robust Setup of the Application
+-
+-This skeleton will come with 2 versions of a starter application. The robust version is a fully structured application meant for projects that you anticipate will be a bigger size. This is setup with object oriented programming in mind so that it is easier to unit test and scale your project with multiple developers (or make it easier on yourself).
+-
+-The robust version adds an `app/` directory where everything has a basic structure. This is how this skeleton is configured by default.meant
+-
+-### Simple Setup of the Application
+-
+-This is basically a single file application. The only exception to this is the config file which is still in the `app/config/` directory. This is a good starting point for smaller projects or projects that you don't anticipate will grow much.
+-
+-To use the simple version, you'll need to move the `index-simple.php` file to the `public/` directory and rename it to `index.php`. You can delete any other controllers, views, or config files (except the `config.php` file of course).
+-
+-With the simple setup, there is two very import security steps to be aware of. 
+-- **DO NOT SAVE SENSITIVE CREDENTIALS TO THE `index.php` FILE**. 
+-- **DO NOT COMMIT ANY TYPE OF SENSITIVE CREDENTIALS TO YOUR REPOSITORY**.
+-
+-This is what the config file is for. If you need to save sensitive credentials, save them to the config file and then reference them in the `index.php` file.
+-
+-## Running the Application
+-
+-### No Dependency Setup
+-
+-To run the application in development, you can run these commands 
+-
+-```bash
+-cd cool-project-name
+-composer start
+-```
+-
+-After that, open `http://localhost:8000` in your browser.
+-
+-__Note: If you run into an error similar to this `Failed to listen on localhost:8000 (reason: Address already in use)` then you'll need to change the port that the application is running on. You can do this by editing the `composer.json` file and changing the port in the `scripts.start` key.__
+-
+-### Docker Setup
+-
+-You can [install Docker](https://docs.docker.com/engine/install/) and use `docker-compose` to run the app with `docker`, so you can run these commands:
+-```bash
+-cd cool-project-name
+-docker-compose up -d
+-# or if a newer version of docker
+-docker compose up -d
+-```
+-After that, open `http://localhost:8000` in your browser.
+-
+-### Vagrant Setup
+-You can [install Vagrant](https://vagrantup.com/download) and a provider like [VirtualBox](https://www.virtualbox.org/wiki/Downloads) and use simple run the following command to bring up an environment with PHP/MariaDB already setup based on [n0nag0n/firefly](https://github.com/n0nag0n/firefly)
+-
+-```bash
+-cd cool-project-name
+-vagrant up
+-```
+-
+-After that, open `http://localhost:8000` in your browser.
+-
+-## Project Structure
++1. `composer install`
++2. Copier `app/config/config_sample.php` en `app/config/config.php` et renseigner la base :
++   ```php
++   'database' => ['host' => 'localhost', 'dbname' => 'livraison', 'user' => 'root', 'password' => ''],
++   ```
++3. Créer la base et les données de test :
++   ```
++   mysql -u root < database/create_tables.sql
++   mysql -u root livraison < database/insert_data.sql
++   ```
++4. Lancer : `composer start` puis ouvrir http://localhost:8000
+ 
+-This skeleton is organized for clarity and maintainability, and is also structured to be easily navigable by AI coding assistants. The following layout is recommended:
++## Contenu
+ 
+-```
+-project-root/
+-│
+-├── app/                # Application-specific code
+-│   ├── controllers/    # Route controllers (e.g., HomeController.php)
+-│   ├── middlewares/    # Custom middleware classes/functions
+-│   ├── models/         # Data models (if needed)
+-│   ├── utils/          # Utility/helper functions
+-│   ├── views/          # View templates (if using)
+-│   └── commands/       # Custom CLI commands for Runway
+-│
+-├── public/             # Web root (index.php, assets, etc.)
+-│
+-├── config/             # Configuration files (database, app settings, routes)
+-│
+-├── vendor/             # Composer dependencies
+-│
+-├── tests/              # Unit and integration tests
+-│
+-├── composer.json       # Composer config
+-│
+-└── README.md           # Project overview
+-```
++- `database/` : `create_tables.sql`, `insert_data.sql`, `requetes.sql`, MCD (image) et `MLD.md`
++- `Regles_de_gestion.md` : règles de gestion
++- `app/` : contrôleurs, modèles, vues, routes
+ 
+-> _Predefined instructions for AI tools are included in this skeleton, making it easier for AI assistants to understand and help you with this structure._
++## Répartition du travail
+ 
+-## Do it!
+-That's it! Go build something flipping sweet!
++- Karl : conception de la base (MLD, tables), requêtes SQL
++- Amboara : règles de gestion, MCD, jeu de données, application web
+diff --git a/my-project/Vagrantfile b/my-project/Vagrantfile
+deleted file mode 100644
+index 59660c8..0000000
+--- a/my-project/Vagrantfile
++++ /dev/null
+@@ -1,75 +0,0 @@
+-# -*- mode: ruby -*-
+-# vi: set ft=ruby :
+-
+-# All Vagrant configuration is done below. The "2" in Vagrant.configure
+-# configures the configuration version (we support older styles for
+-# backwards compatibility). Please don't change it unless you know what
+-# you're doing.
+-Vagrant.configure("2") do |config|
+-	# The most common configuration options are documented and commented below.
+-	# For a complete reference, please see the online documentation at
+-	# https://docs.vagrantup.com.
+-  
+-	# Every Vagrant development environment requires a box. You can search for
+-	# boxes at https://vagrantcloud.com/search.
+-	config.vm.box = "n0nag0n/firefly"
+-  
+-	# Disable automatic box update checking. If you disable this, then
+-	# boxes will only be checked for updates when the user runs
+-	# `vagrant box outdated`. This is not recommended.
+-	# config.vm.box_check_update = false
+-  
+-	# Create a forwarded port mapping which allows access to a specific port
+-	# within the machine from a port on the host machine. In the example below,
+-	# accessing "localhost:8080" will access port 80 on the guest machine.
+-	# NOTE: This will enable public access to the opened port
+-	config.vm.network "forwarded_port", guest: 80, host: 8000
+-	config.vm.synced_folder "./.", "/var/www/", mount_options: ["dmode=777,fmode=777"]
+-  
+-	# Create a forwarded port mapping which allows access to a specific port
+-	# within the machine from a port on the host machine and only allow access
+-	# via 127.0.0.1 to disable public access
+-	# config.vm.network "forwarded_port", guest: 80, host: 8080, host_ip: "127.0.0.1"
+-  
+-	# Create a private network, which allows host-only access to the machine
+-	# using a specific IP.
+-	# config.vm.network "private_network", ip: "192.168.33.10"
+-  
+-	# Create a public network, which generally matched to bridged network.
+-	# Bridged networks make the machine appear as another physical device on
+-	# your network.
+-	# config.vm.network "public_network"
+-  
+-	# Share an additional folder to the guest VM. The first argument is
+-	# the path on the host to the actual folder. The second argument is
+-	# the path on the guest to mount the folder. And the optional third
+-	# argument is a set of non-required options.
+-	# config.vm.synced_folder "../data", "/vagrant_data"
+-  
+-	# Provider-specific configuration so you can fine-tune various
+-	# backing providers for Vagrant. These expose provider-specific options.
+-	# Example for VirtualBox:
+-	#
+-	# config.vm.provider "virtualbox" do |vb|
+-	#   # Display the VirtualBox GUI when booting the machine
+-	#   vb.gui = true
+-	#
+-	#   # Customize the amount of memory on the VM:
+-	#   vb.memory = "1024"
+-	# end
+-	#
+-	# View the documentation for the provider you are using for more
+-	# information on available options.
+-  
+-	# Enable provisioning with a shell script. Additional provisioners such as
+-	# Ansible, Chef, Docker, Puppet and Salt are also available. Please see the
+-	# documentation for more information about their specific syntax and use.
+-	#config.vbguest.no_install = true
+-	#config.vbguest.auto_reboot = false
+-  
+-	config.vm.provision "shell", inline: <<-SHELL
+-	  sed -i 's#DocumentRoot /var/www$#DocumentRoot /var/www/public#g' /etc/apache2/sites-available/000-default.conf
+-	  systemctl restart apache2
+-	SHELL
+-  end
+-  
+\ No newline at end of file
+diff --git a/my-project/app/config/routes.php b/my-project/app/config/routes.php
+index e9f9fbd..fa4e604 100644
+--- a/my-project/app/config/routes.php
++++ b/my-project/app/config/routes.php
+@@ -1,6 +1,5 @@
+ <?php
+ 
+-use app\controllers\ApiExampleController;
+ use app\middlewares\SecurityHeadersMiddleware;
+ use flight\Engine;
+ use flight\net\Router;
+@@ -15,7 +14,7 @@ use app\controllers\TourneeController;
+ $router->group('', function (Router $router) use ($app) {
+ 
+ 	$router->get('/', function () use ($app) {
+-		$app->render('welcome', ['message' => 'You are gonna do great things!']);
++		$app->render('welcome', ['message' => 'Coopérative de livraison à moto']);
+ 	});
+ 
+ 	// $router->get('/hello-world/@name', function ($name) {
+@@ -28,7 +27,7 @@ $router->group('', function (Router $router) use ($app) {
+ 	// 	$router->post('/users/@id:[0-9]', [ApiExampleController::class, 'updateUser']);
+ 	// });
+ 	
+-	// $route->get('/test-db', function () {
++	// $router->get('/test-db', function () {
+ 	// 	$db = Flight::db();
+ 	// 	$result = $db->fetchRow('SELECT 1 AS ok');
+ 	// 	echo 'Connexion OK : ' . $result['ok'];
+diff --git a/my-project/app/config/services.php b/my-project/app/config/services.php
+index c265c05..0dbb825 100644
+--- a/my-project/app/config/services.php
++++ b/my-project/app/config/services.php
+@@ -55,7 +55,14 @@ use Tracy\Debugger;
+  *   - Debugger::$email: send error notifications to email
+  *
+  * Example Tracy setups:
+- *   Debugger::enable(); // Auto-detects environment
++ *   // Crée les dossiers log et cache s'ils n'existent pas (non versionnés)
++foreach (['log', 'cache'] as $dir) {
++	$path = __DIR__ . $ds . '..' . $ds . $dir;
++	if (!is_dir($path)) {
++		mkdir($path, 0775, true);
++	}
++}
++Debugger::enable(); // Auto-detects environment
+  *   Debugger::enable(Debugger::Development); // Explicitly set environment
+  *   Debugger::enable('23.75.345.200'); // Restrict debug bar to specific IPs
+  *
+@@ -80,7 +87,7 @@ if (Debugger::$showBar === true && php_sapi_name() !== 'cli') {
+ // Uncomment and configure the following for your database:
+ 
+ // MySQL Example:
+-$dsn = 'mysql:host=' . $config['database']['host'] . ';dbname=' . $config['database']['dbname'] . ';charset=utf8mb4';	
++$dsn = 'mysql:host=' . $config['database']['host'] . ';dbname=' . $config['database']['dbname'] . ';charset=utf8mb4';
+ 
+ // SQLite Example:
+ // $dsn = 'sqlite:' . $config['database']['file_path'];
+diff --git a/my-project/app/controllers/ApiExampleController.php b/my-project/app/controllers/ApiExampleController.php
+deleted file mode 100644
+index 0c4133f..0000000
+--- a/my-project/app/controllers/ApiExampleController.php
++++ /dev/null
+@@ -1,52 +0,0 @@
+-<?php
+-
+-namespace app\controllers;
+-
+-use flight\Engine;
+-
+-class ApiExampleController {
+-
+-	protected Engine $app;
+-
+-	public function __construct($app) {
+-		$this->app = $app;
+-	}
+-
+-	public function getUsers() {
+-		// You could actually pull data from the database if you had one set up
+-		// $users = $this->app->db()->fetchAll("SELECT * FROM users");
+-		$users = [
+-			[ 'id' => 1, 'name' => 'Bob Jones', 'email' => 'bob@example.com' ],
+-			[ 'id' => 2, 'name' => 'Bob Smith', 'email' => 'bsmith@example.com' ],
+-			[ 'id' => 3, 'name' => 'Suzy Johnson', 'email' => 'suzy@example.com' ],
+-		];
+-
+-		// You actually could overwrite the json() method if you just wanted to
+-		// to ->json($users); and it would auto set pretty print for you.
+-		// https://flightphp.com/learn#overriding
+-		$this->app->json($users, 200, true, 'utf-8', JSON_PRETTY_PRINT);
+-	}
+-
+-	public function getUser($id) {
+-		// You could actually pull data from the database if you had one set up
+-		// $user = $this->app->db()->fetchRow("SELECT * FROM users WHERE id = ?", [ $id ]);
+-		$users = [
+-			[ 'id' => 1, 'name' => 'Bob Jones', 'email' => 'bob@example.com' ],
+-			[ 'id' => 2, 'name' => 'Bob Smith', 'email' => 'bsmith@example.com' ],
+-			[ 'id' => 3, 'name' => 'Suzy Johnson', 'email' => 'suzy@example.com' ],
+-		];
+-		$users_filtered = array_filter($users, function($data) use ($id) {
+-			return $data['id'] === (int) $id;
+-		});
+-		if($users_filtered) {
+-			$user = array_pop($users_filtered);
+-		}
+-		$this->app->json($user, 200, true, 'utf-8', JSON_PRETTY_PRINT);
+-	}
+-
+-	public function updateUser($id) {
+-		// You could actually update data from the database if you had one set up
+-		// $statement = $this->app->db()->runQuery("UPDATE users SET email = ? WHERE id = ?", [ $this->app->data['email'], $id ]);
+-		$this->app->json([ 'success' => true, 'id' => $id ], 200, true, 'utf-8', JSON_PRETTY_PRINT);
+-	}
+-}
+\ No newline at end of file
+diff --git a/my-project/app/models/TourneeModel.php b/my-project/app/models/TourneeModel.php
+index 9ff76ba..17fee68 100644
+--- a/my-project/app/models/TourneeModel.php
++++ b/my-project/app/models/TourneeModel.php
+@@ -17,6 +17,14 @@ class TourneeModel{
+             $erreurs[] = "La tournee doit commencer et finir le même jour";
+         }
+ 
++        // livreur et moto doivent exister
++        if (!$db->fetchField('SELECT COUNT(*) FROM livreurs WHERE id = ?', [$t['livreur_id']])) {
++            $erreurs[] = "Livreur introuvable.";
++        }
++        if (!$db->fetchField('SELECT COUNT(*) FROM motos WHERE id = ?', [$t['moto_id']])) {
++            $erreurs[] = "Moto introuvable.";
++        }
++
+         // le couple (dépôt, zone) doit exister
+         if (!$db->fetchField('SELECT COUNT(*) FROM distances WHERE depot_id = ? AND zone_id = ?',
+                              [$t['depot_id'], $t['zone_id']])) {
+diff --git a/my-project/app/views/welcome.php b/my-project/app/views/welcome.php
+index 5b32be1..3d0a5e4 100644
+--- a/my-project/app/views/welcome.php
++++ b/my-project/app/views/welcome.php
+@@ -1,4 +1,7 @@
+-<h1>Welcome to the FlightPHP Skeleton Example!</h1>
+-<?php if(!empty($message)) { ?>
+-<h3><?=$message?></h3>
+-<?php } ?>
+\ No newline at end of file
++<h1>Coopérative de livraison à moto</h1>
++<?php if (!empty($message)) { ?>
++<h3><?= htmlspecialchars($message) ?></h3>
++<?php } ?>
++<ul>
++  <li><a href="/tournees/nouvelle">Saisir une nouvelle tournée</a></li>
++</ul>
+diff --git a/my-project/database/MLD.md b/my-project/database/MLD.md
+index 997786a..fe868d4 100644
+--- a/my-project/database/MLD.md
++++ b/my-project/database/MLD.md
+@@ -1,9 +1,13 @@
+-motos(id,immatriculation,marque)
+-livreurs(id,nom,prenom)
+-depots(id,nom,adresse)
+-zones(id,nom)
+-distances(depot_id,zone_id,distance_km)
+-tournees(id,livreur_id,moto_id,depot_id,zone_id,debut,fin,recette,carburant)
+-pannes(id,moto_id,debut_date,fin_date)
+-versements_minimum(moto_id,effet_date,montant)
+-parametres_salaire(effet_date,taux_1,taux_2)
+\ No newline at end of file
++Légende : souligné = clé primaire ; # = clé étrangère
++
++- motos (<ins>id</ins>, immatriculation, marque)
++- livreurs (<ins>id</ins>, nom, prenom)
++- depots (<ins>id</ins>, nom, adresse)
++- zones (<ins>id</ins>, nom)
++- distances (<ins>#depot_id, #zone_id</ins>, distance_km)
++- tournees (<ins>id</ins>, #livreur_id, #moto_id, #depot_id, #zone_id, debut, fin, recette, carburant)
++- pannes (<ins>id</ins>, #moto_id, debut_date, fin_date)
++- versements_minimum (<ins>#moto_id, effet_date</ins>, montant)
++- parametres_salaire (<ins>effet_date</ins>, taux_atteint, taux_non_atteint)
++
++Dans `tournees`, le couple (#depot_id, #zone_id) référence `distances`.
+diff --git a/my-project/database/create_tables.sql b/my-project/database/create_tables.sql
+index 583a307..4833eae 100644
+--- a/my-project/database/create_tables.sql
++++ b/my-project/database/create_tables.sql
+@@ -72,9 +72,9 @@ CREATE TABLE versements_minimum (
+ 
+ CREATE TABLE parametres_salaire (
+     effet_date DATE PRIMARY KEY,
+-    taux_1 DECIMAL(5,2) NOT NULL,             
+-    taux_2 DECIMAL(5,2) NOT NULL,             
+-    CONSTRAINT ck_parametres_taux CHECK (taux_1 BETWEEN 0 AND 100 AND taux_2 BETWEEN 0 AND 100)
++    taux_atteint DECIMAL(5,2) NOT NULL,       -- 25 % : versement >= minimum
++    taux_non_atteint DECIMAL(5,2) NOT NULL,   -- 8 % : versement < minimum
++    CONSTRAINT ck_parametres_taux CHECK (taux_atteint BETWEEN 0 AND 100 AND taux_non_atteint BETWEEN 0 AND 100)
+ );
+ 
+ -- CREATE INDEX idx_tournees_moto_debut ON tournees (moto_id, debut);
+diff --git a/my-project/database/insert_data.sql b/my-project/database/insert_data.sql
+index 383679a..84a3047 100644
+--- a/my-project/database/insert_data.sql
++++ b/my-project/database/insert_data.sql
+@@ -32,7 +32,7 @@ INSERT INTO versements_minimum (moto_id, effet_date, montant) VALUES
+ (4,'2026-11-01',20000),
+ (1,'2026-12-03',70000);          -- le minimum de la moto 1 change
+ 
+-INSERT INTO parametres_salaire (effet_date, taux_1, taux_2) VALUES
++INSERT INTO parametres_salaire (effet_date, taux_atteint, taux_non_atteint) VALUES
+ ('2026-11-01',25,8),
+ ('2026-12-03',30,10);            -- modification des pourcentages
+ 
+diff --git a/my-project/docker-compose.yml b/my-project/docker-compose.yml
+deleted file mode 100644
+index 82d8954..0000000
+--- a/my-project/docker-compose.yml
++++ /dev/null
+@@ -1,13 +0,0 @@
+-version: '3.7'
+-
+-services:
+-    flight:
+-        image: php:8-alpine
+-        working_dir: /var/www
+-        command: php -S 0.0.0.0:8080 -t public
+-        environment:
+-            docker: "true"
+-        ports:
+-            - "8080:8080"
+-        volumes:
+-            - .:/var/www
+diff --git a/my-project/index-simple.php b/my-project/index-simple.php
+deleted file mode 100644
+index ba3fe9e..0000000
+--- a/my-project/index-simple.php
++++ /dev/null
+@@ -1,132 +0,0 @@
+-<?php
+-
+-use flight\database\PdoWrapper;
+-
+-/*
+- * FlightPHP Framework
+- * @copyright   Copyright (c) 2024, Mike Cao <mike@mikecao.com>, n0nag0n <n0nag0n@sky-9.com>
+- * @license     MIT, http://flightphp.com/license
+-                                                                  .____   __ _
+-     __o__   _______ _ _  _                                     /     /
+-     \    ~\                                                  /      /
+-       \     '\                                         ..../      .'
+-        . ' ' . ~\                                      ' /       /
+-       .  _    .  ~ \  .+~\~ ~ ' ' " " ' ' ~ - - - - - -''_      /
+-      .  <#  .  - - -/' . ' \  __                          '~ - \
+-       .. -           ~-.._ / |__|  ( )  ( )  ( )  0  o    _ _    ~ .
+-     .-'                                               .- ~    '-.    -.
+-    <                      . ~ ' ' .             . - ~             ~ -.__~_. _ _
+-      ~- .       N121PP  .          . . . . ,- ~
+-            ' ~ - - - - =.   <#>    .         \.._
+-                        .     ~      ____ _ .. ..  .- .
+-                         .         '        ~ -.        ~ -.
+-                           ' . . '               ~ - .       ~-.
+-                                                       ~ - .      ~ .
+-                                                              ~ -...0..~. ____
+-   Cessna 402  (Wings)
+-   by Dick Williams, rjw1@tyrell.net
+-*/
+-$ds = DIRECTORY_SEPARATOR;
+-/*
+- * This file is the equivalent of a typical bootstrap file. A bootstrap files 
+- * job is to make sure that all the required services, plugins, connections, etc. 
+- * are loaded and ready to go for every request made to the application.
+- */
+-
+- // First autoload composer
+-require(__DIR__ . $ds . '..' . $ds . 'vendor' . $ds . 'autoload.php');
+-// additionally if you download this and the Flight lib as a zip file and not a composer project, you could
+-// comment the require above, and uncomment the line below and correct the path to your lib.
+-// require(__DIR__ . $ds . '..' . $ds . 'path/to/flight/autoload.php');
+-
+-/*
+- * Load the config file
+- * P.S. When you require a php file and that file returns an array, the array
+- * will be returned by the require statement where you can assign it to a var.
+- */
+-$config_file_path = __DIR__. $ds . '..' . $ds . 'app/config/config.php';
+-if(file_exists($config_file_path) === false) {
+-	Flight::halt(500, 'Config file not found. Please create a config.php file in the app/config directory to get started.');
+-}
+-$config = require($config_file_path);
+-
+-/*
+- * A route is really just a URL, but saying route makes you sound cooler.
+- * When someone hits that URL, you point them to a function or method 
+- * that will handle the request.
+- */
+-Flight::route('GET /', function() {
+-	echo '<h1>Welcome to the Flight Simple Example!</h1><h2>You are gonna do great things!</h2>';
+-});
+-
+-Flight::route('GET /hello-world/@name', function($name) {
+-	echo '<h1>Hello world! Oh hey '.$name.'!</h1>';
+-});
+-
+-Flight::group('/api', function() {
+-	Flight::route('GET /users', function() {
+-		// You could actually pull data from the database if you had one set up
+-		// $users = Flight::db()->fetchAll("SELECT * FROM users");
+-		$users = [
+-			[ 'id' => 1, 'name' => 'Bob Jones', 'email' => 'bob@example.com' ],
+-			[ 'id' => 2, 'name' => 'Bob Smith', 'email' => 'bsmith@example.com' ],
+-			[ 'id' => 3, 'name' => 'Suzy Johnson', 'email' => 'suzy@example.com' ],
+-		];
+-
+-		// You actually could overwrite the json() method if you just wanted to
+-		// to Flight::json($users); and it would auto set pretty print for you.
+-		// https://flightphp.com/learn#overriding
+-		Flight::json($users, 200, true, 'utf-8', JSON_PRETTY_PRINT);
+-	});
+-	Flight::route('GET /users/@id:[0-9]', function($id) {
+-		// You could actually pull data from the database if you had one set up
+-		// $user = Flight::db()->fetchRow("SELECT * FROM users WHERE id = ?", [ $id ]);
+-		$users = [
+-			[ 'id' => 1, 'name' => 'Bob Jones', 'email' => 'bob@example.com' ],
+-			[ 'id' => 2, 'name' => 'Bob Smith', 'email' => 'bsmith@example.com' ],
+-			[ 'id' => 3, 'name' => 'Suzy Johnson', 'email' => 'suzy@example.com' ],
+-		];
+-
+-		$users_filtered = array_filter($users, function($data) use ($id) {
+-			return $data['id'] === (int) $id;
+-		});
+-		if($users_filtered) {
+-			$user = array_pop($users_filtered);
+-		}
+-
+-		Flight::json($user, 200, true, 'utf-8', JSON_PRETTY_PRINT);
+-	});
+-	Flight::route('POST /users/@id:[0-9]', function($id) {
+-		// You could actually update data from the database if you had one set up
+-		// $statement = Flight::db()->runQuery("UPDATE users SET email = ? WHERE id = ?", [ Flight::data['email'], $id ]);
+-		Flight::json([ 'success' => true, 'id' => $id ], 200, true, 'utf-8', JSON_PRETTY_PRINT);
+-	});
+-});
+-
+-/*
+- * Load your services.
+- * A "service" is basically something special that you want to use in your app.
+- * For instance, need a database connection? You can set up a database service.
+- * Need caching? You can setup a Redis service
+- * Need to send email? You can setup a mailgun/sendgrid/whatever service to send emails.
+- * Need to send SMS? You can setup a Twilio service.
+- * 
+- * All the services and how they are configured are setup in the services file.
+- * In many cases, services are all attached to something called a "services container"
+- * or more simply, a "container". The container manages if you should share the same
+- * service, or if you should create a new instance of the service every time you need it.
+- * That's a discussion for another day. Suffice to say, that Flight has a basic concept
+- * of a services container by registering classes to the Engine/Flight class.
+- */ 
+-$dsn = 'mysql:host=' . $config['database']['host'] . ';dbname=' . $config['database']['dbname'] . ';charset=utf8mb4';
+-Flight::register('db', PdoWrapper::class, [ $dsn, $config['database']['user'], $config['database']['password'] ]);
+-
+-// At this point, your app should have all the instructions it needs and it'll
+-// "start" processing everything. This is where the magic happens.
+-$app->start();
+-/*
+- .----..---.  .--.  .----.  .---.     .---. .-. .-.  .--.  .---.    .----. .-. .-..----. .----..-.  .-.
+-{ {__ {_   _}/ {} \ | {}  }{_   _}   {_   _}| {_} | / {} \{_   _}   | {}  }| { } || {}  }| {}  }\ \/ / 
+-.-._} } | | /  /\  \| .-. \  | |       | |  | { } |/  /\  \ | |     | .--' | {_} || .--' | .--'  }  {  
+-`----'  `-' `-'  `-'`-' `-'  `-'       `-'  `-' `-'`-'  `-' `-'     `-'    `-----'`-'    `-'     `--'  
+-*/
+\ No newline at end of file

@@ -32,7 +32,7 @@ INSERT INTO versements_minimum (moto_id, effet_date, montant) VALUES
 (4,'2026-11-01',20000),
 (1,'2026-12-03',70000);          -- le minimum de la moto 1 change
 
-INSERT INTO parametres_salaire (effet_date, taux_1, taux_2) VALUES
+INSERT INTO parametres_salaire (effet_date, taux_atteint, taux_non_atteint) VALUES
 ('2026-11-01',25,8),
 ('2026-12-03',30,10);            -- modification des pourcentages
 

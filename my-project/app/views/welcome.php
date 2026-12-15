@@ -1,4 +1,7 @@
-<h1>Welcome to the FlightPHP Skeleton Example!</h1>
-<?php if(!empty($message)) { ?>
-<h3><?=$message?></h3>
+<h1>Coopérative de livraison à moto</h1>
+<?php if (!empty($message)) { ?>
+<h3><?= htmlspecialchars($message) ?></h3>
 <?php } ?>
+<ul>
+  <li><a href="/tournees/nouvelle">Saisir une nouvelle tournée</a></li>
+</ul>

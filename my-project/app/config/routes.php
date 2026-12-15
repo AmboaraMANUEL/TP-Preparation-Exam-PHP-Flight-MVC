@@ -1,6 +1,5 @@
 <?php
 
-use app\controllers\ApiExampleController;
 use app\middlewares\SecurityHeadersMiddleware;
 use flight\Engine;
 use flight\net\Router;
@@ -15,7 +14,7 @@ use app\controllers\TourneeController;
 $router->group('', function (Router $router) use ($app) {
 
 	$router->get('/', function () use ($app) {
-		$app->render('welcome', ['message' => 'You are gonna do great things!']);
+		$app->render('welcome', ['message' => 'Coopérative de livraison à moto']);
 	});
 
 	// $router->get('/hello-world/@name', function ($name) {
@@ -28,7 +27,7 @@ $router->group('', function (Router $router) use ($app) {
 	// 	$router->post('/users/@id:[0-9]', [ApiExampleController::class, 'updateUser']);
 	// });
 	
-	// $route->get('/test-db', function () {
+	// $router->get('/test-db', function () {
 	// 	$db = Flight::db();
 	// 	$result = $db->fetchRow('SELECT 1 AS ok');
 	// 	echo 'Connexion OK : ' . $result['ok'];

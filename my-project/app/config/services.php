@@ -55,7 +55,14 @@ use Tracy\Debugger;
  *   - Debugger::$email: send error notifications to email
  *
  * Example Tracy setups:
- *   Debugger::enable(); // Auto-detects environment
+ *   // Crée les dossiers log et cache s'ils n'existent pas (non versionnés)
+foreach (['log', 'cache'] as $dir) {
+	$path = __DIR__ . $ds . '..' . $ds . $dir;
+	if (!is_dir($path)) {
+		mkdir($path, 0775, true);
+	}
+}
+Debugger::enable(); // Auto-detects environment
  *   Debugger::enable(Debugger::Development); // Explicitly set environment
  *   Debugger::enable('23.75.345.200'); // Restrict debug bar to specific IPs
  *
@@ -80,7 +87,7 @@ if (Debugger::$showBar === true && php_sapi_name() !== 'cli') {
 // Uncomment and configure the following for your database:
 
 // MySQL Example:
-$dsn = 'mysql:host=' . $config['database']['host'] . ';dbname=' . $config['database']['dbname'] . ';charset=utf8mb4';	
+$dsn = 'mysql:host=' . $config['database']['host'] . ';dbname=' . $config['database']['dbname'] . ';charset=utf8mb4';
 
 // SQLite Example:
 // $dsn = 'sqlite:' . $config['database']['file_path'];
