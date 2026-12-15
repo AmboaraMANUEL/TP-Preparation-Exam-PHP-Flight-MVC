@@ -13,6 +13,10 @@ class TourneeModel{
             $erreurs[] = "La fin doit être postérieure au début.";
         }
 
+        if(substr($t['debut'],0,10) !== substr($t['fin'],0,10)){
+            $erreurs[] = "La tournee doit commencer et finir le même jour";
+        }
+
         // le couple (dépôt, zone) doit exister
         if (!$db->fetchField('SELECT COUNT(*) FROM distances WHERE depot_id = ? AND zone_id = ?',
                              [$t['depot_id'], $t['zone_id']])) {

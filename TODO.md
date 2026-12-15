@@ -32,8 +32,8 @@
 | 0. Préparation | 4/ 6 |
 | 1. Conception de la base | 7 / 8 |
 | 2. Jeu de données de test |6/ 6 |
-| 3. Saisie des tournées | / 5 |
-| 4. Requêtes : bénéfices et rentabilité | / 6 |
+| 3. Saisie des tournées |3 / 5 |
+| 4. Requêtes : bénéfices et rentabilité |6 / 6 |
 | 5. Pannes et disponibilité | / 5 |
 | 6. Salaire des livreurs | / 7 |
 | 7. Application web (Flight MVC) | / 7 |
@@ -46,10 +46,10 @@
 | ✔ | Tâche | Qui | Statut | Remarque |
 |---|---|---|---|---|
 | [ ] | Dépôt Git créé et partagé avec l'enseignant | | À faire | |
-| [X] | Projet Flight MVC installé (`composer install`) et page d'accueil affichée | | Fait | |
-| [X] | Structure MVC en place (`controllers`, `models`, `views`, `config`) | | Fait | |
-| [x] | Connexion à la base configurée et testée | | Fait| |
-| [x] | Répartition des tâches entre les deux membres du binôme | | Fait | |
+| [X] | Projet Flight MVC installé (`composer install`) et page d'accueil affichée | Karl | Fait | |
+| [X] | Structure MVC en place (`controllers`, `models`, `views`, `config`) | Karl | Fait | |
+| [x] | Connexion à la base configurée et testée |Amboara | Fait| |
+| [x] | Répartition des tâches entre les deux membres du binôme | Amboara et Karl | Fait | N'est pas définitif , peu être modifié au cours du projet|
 | [] | Lecture complète du sujet et liste des questions au besoin | | En Cours | |
 
 ## 1. Conception de la base de données
@@ -82,10 +82,10 @@ Livrables de cette partie : schéma (image ou PDF) et script `create_tables.sql`
 
 | ✔ | Tâche | Qui | Statut | Remarque |
 |---|---|---|---|---|
-| [ ] | Formulaire de saisie : date et heure de début |Amboara| À faire | |
+| [X] | Formulaire de saisie : date et heure de début |Amboara| À faire | |
 | [ ] | Formulaire de saisie : date et heure de fin |Amboara| À faire | |
-| [ ] | Formulaire de saisie : montant de la recette (frais de livraison encaissés) |Amboara| À faire | |
-| [ ] | Formulaire de saisie : montant du carburant |Amboara| À faire | |
+| [X] | Formulaire de saisie : montant de la recette (frais de livraison encaissés) |Amboara| À faire | |
+| [X] | Formulaire de saisie : montant du carburant |Amboara| À faire | |
 | [ ] | Contrôle : un livreur ne change pas de moto en cours de tournée, et la fin est postérieure au début |Amboara| À faire | |
 
 ## 4. Requêtes : bénéfices et rentabilité

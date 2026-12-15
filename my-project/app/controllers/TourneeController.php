@@ -35,6 +35,20 @@ class TourneeController
             'recette'    => (float) $r->recette,
             'carburant'  => (float) $r->carburant,
         ];
+        $erreurs = [];
+
+        if($t['livreur_id'] === 0 || $t['moto_id'] === 0 || $t['depot_id'] === 0 || $t['zone_id'] === 0){
+            $erreurs[]  = "Veuillez choisir un livreur , une moto , un depot et une zone ";
+        }
+
+        if(trim($t['debut']) === "" || trim($t['fin']) === ""){
+            $erreurs[] = "Les dates de début et de fin sont obligatoires";
+        }
+
+        if($erreurs){
+            self::formulaire($erreurs,$t);
+            return;
+        }
 
         $erreurs = TourneeModel::creer($t);
         if ($erreurs) {

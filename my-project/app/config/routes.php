@@ -18,20 +18,21 @@ $router->group('', function (Router $router) use ($app) {
 		$app->render('welcome', ['message' => 'You are gonna do great things!']);
 	});
 
-	$router->get('/hello-world/@name', function ($name) {
-		echo '<h1>Hello world! Oh hey ' . $name . '!</h1>';
-	});
+	// $router->get('/hello-world/@name', function ($name) {
+	// 	echo '<h1>Hello world! Oh hey ' . $name . '!</h1>';
+	// });
 
-	$router->group('/api', function () use ($router) {
-		$router->get('/users', [ApiExampleController::class, 'getUsers']);
-		$router->get('/users/@id:[0-9]', [ApiExampleController::class, 'getUser']);
-		$router->post('/users/@id:[0-9]', [ApiExampleController::class, 'updateUser']);
-	});
-	Flight::route('/test-db', function () {
-		$db = Flight::db();
-		$result = $db->fetchRow('SELECT 1 AS ok');
-		echo 'Connexion OK : ' . $result['ok'];
-	});
+	// $router->group('/api', function () use ($router) {
+	// 	$router->get('/users', [ApiExampleController::class, 'getUsers']);
+	// 	$router->get('/users/@id:[0-9]', [ApiExampleController::class, 'getUser']);
+	// 	$router->post('/users/@id:[0-9]', [ApiExampleController::class, 'updateUser']);
+	// });
+	
+	// $route->get('/test-db', function () {
+	// 	$db = Flight::db();
+	// 	$result = $db->fetchRow('SELECT 1 AS ok');
+	// 	echo 'Connexion OK : ' . $result['ok'];
+	// });
 	// Tournee
 	$router->get('/tournees/nouvelle', function () {
 		TourneeController::formulaire();
