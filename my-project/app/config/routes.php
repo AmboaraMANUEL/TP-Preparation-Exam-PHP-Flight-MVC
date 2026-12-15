@@ -4,6 +4,7 @@ use app\controllers\ApiExampleController;
 use app\middlewares\SecurityHeadersMiddleware;
 use flight\Engine;
 use flight\net\Router;
+use app\controllers\TourneeController;
 
 /** 
  * @var Router $router 
@@ -30,5 +31,13 @@ $router->group('', function (Router $router) use ($app) {
 		$db = Flight::db();
 		$result = $db->fetchRow('SELECT 1 AS ok');
 		echo 'Connexion OK : ' . $result['ok'];
+	});
+	// Tournee
+	$router->get('/tournees/nouvelle', function () {
+		TourneeController::formulaire();
+	});
+
+	$router->post('/tournees/nouvelle', function () {
+		TourneeController::enregistrer();
 	});
 }, [SecurityHeadersMiddleware::class]);
